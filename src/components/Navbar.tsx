@@ -2,13 +2,14 @@
 import { Link, useLocation } from "react-router-dom";
 import { MapPin, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 export const Navbar = () => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
-    { name: "Home", path: "/" },
+    { name: "Home", path: "/home" },
     { name: "Plan Trip", path: "/plan-trip" },
     { name: "About", path: "/about" }
   ];
@@ -42,6 +43,20 @@ export const Navbar = () => {
                 {item.name}
               </Link>
             ))}
+            
+            {/* Auth Buttons */}
+            <div className="flex items-center space-x-3">
+              <Link to="/login">
+                <Button variant="ghost" size="sm" className="text-gray-600 hover:text-primary">
+                  Sign In
+                </Button>
+              </Link>
+              <Link to="/signup">
+                <Button size="sm" className="bg-primary hover:bg-primary/90">
+                  Get Started
+                </Button>
+              </Link>
+            </div>
           </div>
 
           {/* Mobile menu button */}
@@ -72,6 +87,23 @@ export const Navbar = () => {
                 {item.name}
               </Link>
             ))}
+            
+            <div className="mt-4 pt-4 border-t border-gray-100 space-y-2">
+              <Link
+                to="/login"
+                onClick={() => setIsMenuOpen(false)}
+                className="block px-3 py-2 text-sm font-medium text-gray-600 hover:text-primary hover:bg-gray-50 rounded-lg transition-colors"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/signup"
+                onClick={() => setIsMenuOpen(false)}
+                className="block px-3 py-2 text-sm font-medium bg-primary text-white hover:bg-primary/90 rounded-lg transition-colors text-center"
+              >
+                Get Started
+              </Link>
+            </div>
           </div>
         )}
       </div>
