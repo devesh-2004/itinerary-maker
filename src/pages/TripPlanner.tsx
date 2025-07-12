@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { MapPin, Calendar, Users, Sparkles } from "lucide-react";
@@ -8,12 +7,14 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
 
 const TripPlanner = () => {
   const [destination, setDestination] = useState("");
   const [days, setDays] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,8 +41,22 @@ const TripPlanner = () => {
     
     // Simulate API call
     setTimeout(() => {
+      const tripData = { destination, days };
+      
       // Store trip data for the itinerary page
-      localStorage.setItem('tripData', JSON.stringify({ destination, days }));
+      localStorage.setItem('tripData', JSON.stringify(tripData));
+      
+      // Add to trip history
+      const existingHistory = JSON.parse(localStorage.getItem('tripHistory') || '[]');
+      const newTrip = {
+        id: Date.now().toString(),
+        destination,
+        days,
+        createdAt: new Date().toISOString(),
+        userId: user?.id
+      };
+      existingHistory.unshift(newTrip);
+      localStorage.setItem('tripHistory', JSON.stringify(existingHistory));
       
       toast({
         title: "Itinerary Generated!",
