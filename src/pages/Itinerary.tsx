@@ -5,6 +5,7 @@ import { Calendar, Clock, MapPin, Star, Hotel, Camera, ArrowLeft, Share, Downloa
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface TripData {
   destination: string;
@@ -34,6 +35,7 @@ interface DayPlan {
 const Itinerary = () => {
   const [tripData, setTripData] = useState<TripData | null>(null);
   const [itinerary, setItinerary] = useState<DayPlan[]>([]);
+  const { isAuthenticated } = useAuth();
 
   useEffect(() => {
     const stored = localStorage.getItem('tripData');
@@ -96,6 +98,25 @@ const Itinerary = () => {
           <Link to="/plan-trip">
             <Button>Plan a Trip</Button>
           </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">Sign In Required</h1>
+          <p className="text-gray-600 mb-6">Please sign in to view your itinerary.</p>
+          <div className="flex gap-3 justify-center">
+            <Link to="/login">
+              <Button variant="outline">Sign In</Button>
+            </Link>
+            <Link to="/signup">
+              <Button>Get Started</Button>
+            </Link>
+          </div>
         </div>
       </div>
     );

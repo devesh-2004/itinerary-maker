@@ -30,16 +30,8 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Landing />} />
               <Route path="/home" element={<Index />} />
-              <Route path="/plan-trip" element={
-                <ProtectedRoute>
-                  <TripPlanner />
-                </ProtectedRoute>
-              } />
-              <Route path="/itinerary" element={
-                <ProtectedRoute>
-                  <Itinerary />
-                </ProtectedRoute>
-              } />
+              <Route path="/plan-trip" element={<TripPlanner />} />
+              <Route path="/itinerary" element={<Itinerary />} />
               <Route path="/about" element={<About />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<SignUp />} />

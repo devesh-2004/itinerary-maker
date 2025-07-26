@@ -8,16 +8,26 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { Link } from "react-router-dom";
 
 const TripPlanner = () => {
   const [destination, setDestination] = useState("");
   const [days, setDays] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!isAuthenticated) {
+      toast({
+        title: "Please sign in to continue",
+        description: "Create an account or sign in to generate your itinerary",
+        variant: "destructive"
+      });
+      return;
+    }
     
     if (!destination.trim()) {
       toast({
@@ -144,24 +154,44 @@ const TripPlanner = () => {
                     </Select>
                   </div>
 
-                  <Button
-                    type="submit"
-                    size="lg"
-                    disabled={isLoading}
-                    className="w-full h-12 text-lg font-semibold bg-primary hover:bg-primary/90 transition-all duration-200 shadow-lg hover:shadow-xl"
-                  >
-                    {isLoading ? (
-                      <div className="flex items-center gap-2">
-                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                        Generating Itinerary...
+                  {isAuthenticated ? (
+                    <Button
+                      type="submit"
+                      size="lg"
+                      disabled={isLoading}
+                      className="w-full h-12 text-lg font-semibold bg-primary hover:bg-primary/90 transition-all duration-200 shadow-lg hover:shadow-xl"
+                    >
+                      {isLoading ? (
+                        <div className="flex items-center gap-2">
+                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                          Generating Itinerary...
+                        </div>
+                      ) : (
+                        <>
+                          <Calendar className="mr-2 h-5 w-5" />
+                          Generate Itinerary
+                        </>
+                      )}
+                    </Button>
+                  ) : (
+                    <div className="space-y-4">
+                      <div className="text-center py-4">
+                        <p className="text-gray-600 mb-4">Sign in to generate your personalized itinerary</p>
+                        <div className="flex gap-3 justify-center">
+                          <Link to="/login">
+                            <Button variant="outline" size="lg" className="px-8">
+                              Sign In
+                            </Button>
+                          </Link>
+                          <Link to="/signup">
+                            <Button size="lg" className="px-8 bg-primary hover:bg-primary/90">
+                              Get Started
+                            </Button>
+                          </Link>
+                        </div>
                       </div>
-                    ) : (
-                      <>
-                        <Calendar className="mr-2 h-5 w-5" />
-                        Generate Itinerary
-                      </>
-                    )}
-                  </Button>
+                    </div>
+                  )}
                 </form>
               </CardContent>
             </Card>
